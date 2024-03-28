@@ -59,26 +59,17 @@ return 1;
 
 ```
 ## 入参说明
-KEYS[1]：锁的名称。在Java代码中，它通过getRawName()获取。
-ARGV[1]：锁的租约时间，以毫秒为单位。在Java代码中，它是unit.toMillis(leaseTime)的结果。
-KEYS[2]：线程等待队列的名称。在Java代码中，它通过threadsQueueName获取。
-ARGV[2]：当前线程的锁名称。在Java代码中，它是getLockName(threadId)的结果。
-KEYS[3]：超时集合的名称。在Java代码中，它通过timeoutSetName获取。
-ARGV[3]：当前时间，通常是一个时间戳。在Java代码中，它是currentTime。
-ARGV[4]：等待时间，以毫秒为单位。在Java代码中，它是wait。
+- 所有KEYS = Arrays.asList(getRawName(), threadsQueueName, timeoutSetName)
+- 所有ARGV =  unit.toMillis(leaseTime), getLockName(threadId), wait, currentTime 
 
--------------------
-KEYS = Arrays.asList(getRawName(), threadsQueueName, timeoutSetName)
-KEYS[1]：getRawName()，就是key的名称，也就是获取锁对象时设置的"fairLock"
-KEYS[2]：threadsQueueName，获取锁等待队列名称，redisson_lock_queue:{fairLock}
-KEYS[3]：timeoutSetName，等待队列中线程预计获取锁时间的 set 集合，按照时间戳存放，redisson_lock_timeout:{fairLock}
-ARGV = unit.toMillis(leaseTime), getLockName(threadId), wait, currentTime
+- KEYS[1]：锁的名称。在Java代码中，它通过getRawName()获取。getRawName()，就是key的名称，也就是获取锁对象时设置的"fairLock"
+- KEYS[2]：线程等待队列的名称。在Java代码中，它通过threadsQueueName获取。threadsQueueName，获取锁等待队列名称，redisson_lock_queue:{fairLock}
+- KEYS[3]：超时集合的名称。在Java代码中，它通过timeoutSetName获取。timeoutSetName，等待队列中线程预计获取锁时间的 set 集合，按照时间戳存放，redisson_lock_timeout:{fairLock}
 
-ARGV[1]：unit.toMillis(leaseTime)，锁过期时间，其实就是watchdog超时时间，默认 30*1000 ms
-ARGV[2]：getLockName(threadId)，UUID:ThreadId，UUID来唯一标识一个客户端
-ARGV[3]：wait，也就是threadWaitTime，默认 5*60000 ms
-ARGV[4]：currentTime，当前时间戳
----------------------
+- ARGV[1]：锁的租约时间，以毫秒为单位。在Java代码中，它是unit.toMillis(leaseTime)的结果。unit.toMillis(leaseTime)，锁过期时间，其实就是watchdog超时时间，默认 30*1000 ms
+- ARGV[2]：当前线程的锁名称。在Java代码中，它是getLockName(threadId)的结果。getLockName(threadId)，UUID:ThreadId，UUID来唯一标识一个客户端
+- ARGV[3]：当前时间，通常是一个时间戳。在Java代码中，它是currentTime。wait，也就是threadWaitTime，默认 5*60000 ms
+- ARGV[4]：等待时间，以毫秒为单位。在Java代码中，它是wait。
 
 ## 为什么要减少等待队列中的线程的等待时间？
 ```lua
