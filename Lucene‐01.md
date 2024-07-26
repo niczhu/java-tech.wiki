@@ -24,3 +24,7 @@
 存在则通过 Entry 的 TermStat 数据中各个文件的 FP 获取 Posting 数据
 如果需要获取 Term 对应的所有 DocId 则直接遍历 TermFreqs，如果获取指定 DocId 数据则通过 SkipData 快速跳转
 
+
+# pdf books
+- http://liangck.xyz/books/Annotated-Lucene%E6%BA%90%E7%A0%81%E5%89%96%E6%9E%90%E4%B8%AD%E6%96%87%E7%89%88.pdf
+
