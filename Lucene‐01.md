@@ -15,6 +15,18 @@
 5. 保存分词字段的Norms信息
 6. Flush生成Segment，完成数据持久化存储
 
+写索引时事务语义使用两阶段提交
+```java
+package org.apache.lucene.index;
+import java.io.IOException;
+public interface TwoPhaseCommit {
+    long prepareCommit() throws IOException;
+    long commit() throws IOException;
+    void rollback() throws IOException;
+}
+
+```
+
 # 查询索引过程
  Lucene 倒排索引的查询步骤：
 
