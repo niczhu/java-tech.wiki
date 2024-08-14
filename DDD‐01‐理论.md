@@ -43,3 +43,6 @@ DDD
 
 DDD图解详细：
 https://www.cnblogs.com/crazymakercircle/p/17130939.html
+
+日本DDD好文章：
+https://qiita.com/Aurum64/items/a0fa50637605e1082476
