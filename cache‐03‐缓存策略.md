@@ -47,7 +47,11 @@
 一致性差，易丢失数据，
 性能好
 
+大多数关系数据库存储引擎（例如 InnoDB）在其内部默认启用写回缓存。查询首先写入内存，最终刷新到磁盘。
+
 缓存模式：
 https://it.cha138.com/shida/show-132462.html
 https://it.cha138.com/javascript/show-76787.html
 
+https://codeahoy.com/2017/08/11/caching-strategies-and-how-to-choose-the-right-one/
+https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/DAX.consistency.html
