@@ -1,4 +1,5 @@
 ```sql
+---- 军创活动
 CREATE TABLE `t_jc_activity` (
   `id` bigint(20) NOT NULL AUTO_INCREMENT COMMENT '主键', 
 
@@ -10,7 +11,7 @@ CREATE TABLE `t_jc_activity` (
  `type` varchar(64) NOT NULL comment '活动类型',
  `contact_name` varchar(64) NOT NULL comment '联系人姓名',
  `contact_mobile` varchar(64) NOT NULL comment '活动名称',
- `activity_date_time` datetime  NOT NULL comment '活动日期YYYY-MM-dd 00:00:00',
+ `activity_date_time` datetime  NOT NULL comment '活动日期yyyy-MM-dd HH:mm:ss',
  `activity_detail` varchar(64) NOT NULL comment '活动详情',
  `activity_cover_url` varchar(256) NOT NULL comment '活动封面地址',
   `remark` varchar(256) DEFAULT NULL COMMENT '其它说明', 
@@ -23,5 +24,6 @@ CREATE TABLE `t_jc_activity` (
   `delete_flag` smallint(6) DEFAULT '0' COMMENT '删除标识，1-删除，0-正常', 
   PRIMARY KEY (`id`) COMMENT '主键'
 ) ENGINE = InnoDB AUTO_INCREMENT = 78 DEFAULT CHARSET = utf8 COLLATE = utf8_bin COMMENT = '军创活动表'
+
 
 ```
