@@ -1,5 +1,7 @@
 # 目录
 - [培训](#培训)
+- [园地](#园地)
+- [风采/项目/活动](#风采/项目/活动)
 
 # 培训
 ```sql
@@ -141,6 +143,15 @@ CREATE TABLE `t_jc_learner` (
   `delete_flag` smallint(6) DEFAULT '0' COMMENT '删除标识，1-删除，0-正常', 
   PRIMARY KEY (`id`) COMMENT '主键'
 ) ENGINE = InnoDB AUTO_INCREMENT = 1 DEFAULT CHARSET = utf8 COLLATE = utf8_bin COMMENT = '军创课程管理-课程-学习进度表';
+
+
+```
+
+# 园地
+```sql
+- 活动，载体，机构
+一个活动由某个载体执行
+一个载体归属一个机构
 
 
 ```
