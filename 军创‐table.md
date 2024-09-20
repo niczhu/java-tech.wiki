@@ -169,7 +169,7 @@ CREATE TABLE `t_jc_show` (
  `district` varchar(64) NOT NULL comment '项目-区',
  `of_group` varchar(64) not NULL comment '单位名称',
  `authen` varchar(32) default null comment '作业',
- `from` varchar(64) NOT NULL comment '来源',
+ `source` varchar(64) NOT NULL comment '来源',
  `cover_url` varchar(256) default NULL comment '封面地址',
  `show_content` text default null comment '风采内容',
 
