@@ -1,12 +1,67 @@
 # 培训
 ```sql
-----课程管理-大纲outline
-CREATE TABLE `t_jc_outline` (
+---- 培训管理-培训train
+CREATE TABLE `t_jc_train` (
   `id` bigint(20) NOT NULL AUTO_INCREMENT COMMENT '主键', 
 
+ `name` varchar(64) NOT NULL comment '培训名称',
+ `province` varchar(64) NOT NULL comment '省名称',
+ `province_code` varchar(64) NOT NULL comment '省编码',
+ `city` varchar(64) NOT NULL comment '市名称',
+ `city_code` varchar(64) NOT NULL comment '市编码',
+ `district` varchar(64) NOT NULL comment '区名称',
+ `district_code` varchar(64) NOT NULL comment '区编码',
+ `address` varchar(128) NOT NULL comment '地址',
+ `train_org` varchar(128) NOT NULL comment '培训机构',
+ `train_time_start` datetime NOT NULL comment '培训时间开始时间',
+ `train_time_end` datetime NOT NULL comment '培训时间结束时间',
+ `train_type` varchar(64) DEFAULT NULL comment '培训类型',
+ `cover_url` varchar(128) default null comment '封面url',
+ `content` varchar(512) default null comment '培训内容介绍',
+ `condition` varchar(512) default null comment '参与条件',
+ `max_amount_person` int(11) default null comment '人数上限',
+ `pulish_status` varchar(8) default null comment '发布状态',
+ `pulish_by` varchar(64) default null comment '发布人',
+ `pulish_time` datetime default null comment '发布时间',
+
+
+  `version` int(10) DEFAULT '0' COMMENT '版本号', 
+  `created_time` datetime DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间', 
+  `modified_time` datetime DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '修改时间', 
+  `created_by` varchar(128) DEFAULT NULL COMMENT '创建人', 
+  `modified_by` varchar(128) DEFAULT NULL COMMENT '修改人', 
+  `delete_flag` smallint(6) DEFAULT '0' COMMENT '删除标识，1-删除，0-正常', 
+  PRIMARY KEY (`id`) COMMENT '主键'
+) ENGINE = InnoDB AUTO_INCREMENT = 1 DEFAULT CHARSET = utf8 COLLATE = utf8_bin COMMENT = '军创课程-课程表';
+
+----课程管理-课程course
+CREATE TABLE `t_jc_course` (
+  `id` bigint(20) NOT NULL AUTO_INCREMENT COMMENT '主键', 
+ `train_id` bigint(20) NOT NULL comment '培训id',
+ `name` varchar(64) NOT NULL comment '课程名称',
+ 
+ `category` int(11) NOT NULL comment '分类',
+ `effective_date_start` datetime NOT NULL comment '有效日期开始时间',
+ `effective_date_end` datetime NOT NULL comment '有效日期结束时间',
+ `course_desc` varchar(512) NOT NULL comment '课程介绍',
+
+  `version` int(10) DEFAULT '0' COMMENT '版本号', 
+  `created_time` datetime DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间', 
+  `modified_time` datetime DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '修改时间', 
+  `created_by` varchar(128) DEFAULT NULL COMMENT '创建人', 
+  `modified_by` varchar(128) DEFAULT NULL COMMENT '修改人', 
+  `delete_flag` smallint(6) DEFAULT '0' COMMENT '删除标识，1-删除，0-正常', 
+  PRIMARY KEY (`id`) COMMENT '主键'
+) ENGINE = InnoDB AUTO_INCREMENT = 1 DEFAULT CHARSET = utf8 COLLATE = utf8_bin COMMENT = '军创课程-课程表';
+
+----课程管理-大纲目录outline catalog
+CREATE TABLE `t_jc_catalog` (
+  `id` bigint(20) NOT NULL AUTO_INCREMENT COMMENT '主键', 
+ `train_id` bigint(20) default NULL comment '培训id',
+ `course_id` bigint(20) NOT NULL comment '课程id',
  `name` varchar(64) NOT NULL comment '大纲名称',
- `order_by` varchar(64) NOT NULL comment '大纲排序',
- `duration_min` varchar(64) NOT NULL comment '持续时长/分钟',
+ `sort` varchar(64) NOT NULL comment '大纲排序',
+ `duration_second` int(11) NOT NULL comment '持续时长/分钟',
  `remark` varchar(128) NOT NULL comment '备注',
 
   `version` int(10) DEFAULT '0' COMMENT '版本号', 
@@ -16,7 +71,74 @@ CREATE TABLE `t_jc_outline` (
   `modified_by` varchar(128) DEFAULT NULL COMMENT '修改人', 
   `delete_flag` smallint(6) DEFAULT '0' COMMENT '删除标识，1-删除，0-正常', 
   PRIMARY KEY (`id`) COMMENT '主键'
-) ENGINE = InnoDB AUTO_INCREMENT = 1 DEFAULT CHARSET = utf8 COLLATE = utf8_bin COMMENT = '军创课程大纲表'
+) ENGINE = InnoDB AUTO_INCREMENT = 1 DEFAULT CHARSET = utf8 COLLATE = utf8_bin COMMENT = '军创课程管理-大纲目录表';
+
+
+----课程管理-课时lesson
+CREATE TABLE `t_jc_lesson` (
+  `id` bigint(20) NOT NULL AUTO_INCREMENT COMMENT '主键', 
+ `train_id` bigint(20) default NULL comment '培训id',
+ `course_id` bigint(20) NOT NULL comment '课程id',
+ `catalog_id` bigint(20) NOT NULL comment '课大纲id',
+ `name` varchar(64) NOT NULL comment '大纲名称',
+ `sort` varchar(64) NOT NULL comment '大纲排序',
+ `lesson_vedio_url` varchar(128) NOT NULL comment '课时视频地址url',
+ `lesson_vedio_code` varchar(64) DEFAULT NULL comment '课时视频编码',
+ `lesson_vedio_size` int(11) default null comment '课时视频大小',
+ `duration_min` int(11) NOT NULL comment '持续时长/分钟',
+ `remark` varchar(128) NOT NULL comment '备注',
+
+  `version` int(10) DEFAULT '0' COMMENT '版本号', 
+  `created_time` datetime DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间', 
+  `modified_time` datetime DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '修改时间', 
+  `created_by` varchar(128) DEFAULT NULL COMMENT '创建人', 
+  `modified_by` varchar(128) DEFAULT NULL COMMENT '修改人', 
+  `delete_flag` smallint(6) DEFAULT '0' COMMENT '删除标识，1-删除，0-正常', 
+  PRIMARY KEY (`id`) COMMENT '主键'
+) ENGINE = InnoDB AUTO_INCREMENT = 1 DEFAULT CHARSET = utf8 COLLATE = utf8_bin COMMENT = '军创课程管理-课时表';
+
+----培训-课程- 评论 opinion
+CREATE TABLE `t_jc_opinion` (
+  `id` bigint(20) NOT NULL AUTO_INCREMENT COMMENT '主键', 
+
+ `train_id` bigint(20) default NULL comment '培训id',
+ `course_id` bigint(20) NOT NULL comment '课程id',
+ `lesson_id` bigint(20) NOT NULL COMMENT '课时id',
+ `opinion_content` varchar(350) NOT NULL comment '评论内容',
+
+ `review_by` varchar(32) default NULL comment '审核人',
+ `review_time` datetime default NULL comment '审核时间',
+ `review_status` varchar(8) default null comment '审核状态',
+
+  `version` int(10) DEFAULT '0' COMMENT '版本号', 
+  `created_time` datetime DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间', 
+  `modified_time` datetime DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '修改时间', 
+  `created_by` varchar(128) DEFAULT NULL COMMENT '创建人', 
+  `modified_by` varchar(128) DEFAULT NULL COMMENT '修改人', 
+  `delete_flag` smallint(6) DEFAULT '0' COMMENT '删除标识，1-删除，0-正常', 
+  PRIMARY KEY (`id`) COMMENT '主键'
+) ENGINE = InnoDB AUTO_INCREMENT = 1 DEFAULT CHARSET = utf8 COLLATE = utf8_bin COMMENT = '军创课程管理-课程-评价表';
+
+----培训-课程-学习进度 learner
+CREATE TABLE `t_jc_learner` (
+  `id` bigint(20) NOT NULL AUTO_INCREMENT COMMENT '主键', 
+
+ `course_id` bigint(20) NOT NULL comment '课程id',
+ `lesson_id` bigint(20) NOT NULL COMMENT '课时id',
+ `learner_name` varchar(32) NOT NULL comment '学习人',
+
+ `course_total_seconds` int(11) default NULL comment '课程总时长/秒',
+ `learned_seconds` int(11) default NULL comment '已学习时长/秒',
+
+  `version` int(10) DEFAULT '0' COMMENT '版本号', 
+  `created_time` datetime DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间', 
+  `modified_time` datetime DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '修改时间', 
+  `created_by` varchar(128) DEFAULT NULL COMMENT '创建人', 
+  `modified_by` varchar(128) DEFAULT NULL COMMENT '修改人', 
+  `delete_flag` smallint(6) DEFAULT '0' COMMENT '删除标识，1-删除，0-正常', 
+  PRIMARY KEY (`id`) COMMENT '主键'
+) ENGINE = InnoDB AUTO_INCREMENT = 1 DEFAULT CHARSET = utf8 COLLATE = utf8_bin COMMENT = '军创课程管理-课程-学习进度表';
+
 
 ```
 
@@ -39,7 +161,7 @@ CREATE TABLE `t_jc_show` (
 
  `pulish_status` varchar(8) default null comment '发布状态',
  `pulish_by` varchar(64) default null comment '发布人',
- `pulish_time` datetime datetime default null comment '发布时间',
+ `pulish_time` datetime default null comment '发布时间',
 
   `version` int(10) DEFAULT '0' COMMENT '版本号', 
   `created_time` datetime DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间', 
@@ -77,7 +199,7 @@ CREATE TABLE `t_jc_project` (
 
  `pulish_status` varchar(8) default null comment '发布状态',
  `pulish_by` varchar(64) default null comment '发布人',
- `pulish_time` datetime datetime default null comment '发布时间',
+ `pulish_time` datetime default null comment '发布时间',
 
   `version` int(10) DEFAULT '0' COMMENT '版本号', 
   `created_time` datetime DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间', 
@@ -107,7 +229,7 @@ CREATE TABLE `t_jc_activity` (
  `remark` varchar(256) DEFAULT NULL COMMENT '其它说明', 
  `pulish_status` varchar(8) default null comment '发布状态',
  `pulish_by` varchar(64) default null comment '发布人',
- `pulish_time` datetime datetime default null comment '发布时间',
+ `pulish_time` datetime default null comment '发布时间',
   `version` int(10) DEFAULT '0' COMMENT '版本号', 
   `created_time` datetime DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间', 
   `modified_time` datetime DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '修改时间', 
