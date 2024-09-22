@@ -29,7 +29,6 @@ CREATE TABLE `t_jc_train` (
  `pulish_by` varchar(64) default null comment '发布人',
  `pulish_time` datetime default null comment '发布时间',
 
-
   `version` int(10) DEFAULT '0' COMMENT '版本号', 
   `created_time` datetime DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间', 
   `modified_time` datetime DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '修改时间', 
@@ -37,7 +36,7 @@ CREATE TABLE `t_jc_train` (
   `modified_by` varchar(128) DEFAULT NULL COMMENT '修改人', 
   `delete_flag` smallint(6) DEFAULT '0' COMMENT '删除标识，1-删除，0-正常', 
   PRIMARY KEY (`id`) COMMENT '主键'
-) ENGINE = InnoDB AUTO_INCREMENT = 1 DEFAULT CHARSET = utf8 COLLATE = utf8_bin COMMENT = '军创课程-课程表';
+) ENGINE = InnoDB AUTO_INCREMENT = 1 DEFAULT CHARSET = utf8 COLLATE = utf8_bin COMMENT = '军创课程-训练表';
 
 ----课程管理-课程course
 CREATE TABLE `t_jc_course` (
@@ -238,7 +237,7 @@ CREATE TABLE `t_jc_park_activity` (
   `modified_by` varchar(128) DEFAULT NULL COMMENT '修改人', 
   `delete_flag` smallint(6) DEFAULT '0' COMMENT '删除标识，1-删除，0-正常', 
   PRIMARY KEY (`id`) COMMENT '主键'
-) ENGINE = InnoDB AUTO_INCREMENT = 1 DEFAULT CHARSET = utf8 COLLATE = utf8_bin COMMENT = '军创园地-运营机构表';
+) ENGINE = InnoDB AUTO_INCREMENT = 1 DEFAULT CHARSET = utf8 COLLATE = utf8_bin COMMENT = '军创园地-园区活动表';
 
 ```
 
