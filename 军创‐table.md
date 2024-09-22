@@ -148,11 +148,97 @@ CREATE TABLE `t_jc_learner` (
 ```
 
 # 园地
-```sql
 - 活动，载体，机构
-一个活动由某个载体执行
-一个载体归属一个机构
+- 一个活动由某个载体执行
+- 一个载体归属一个机构
+```sql
+CREATE TABLE `t_jc_opt_org` (
+  `id` bigint(20) NOT NULL AUTO_INCREMENT COMMENT '主键', 
 
+ `opt_org_code` varchar(64) NOT NULL comment '运营机构编码',
+ `opt_org_name` varchar(64) NOT NULL COMMENT '运营机构名称',
+ `address` varchar(128) NOT NULL comment '地址',
+ `contact_name` varchar(64) NOT NULL comment '联系人姓名',
+ `contact_mobile` varchar(64) NOT NULL comment '联系人电话',
+
+  `version` int(10) DEFAULT '0' COMMENT '版本号', 
+  `created_time` datetime DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间', 
+  `modified_time` datetime DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '修改时间', 
+  `created_by` varchar(128) DEFAULT NULL COMMENT '创建人', 
+  `modified_by` varchar(128) DEFAULT NULL COMMENT '修改人', 
+  `delete_flag` smallint(6) DEFAULT '0' COMMENT '删除标识，1-删除，0-正常', 
+  PRIMARY KEY (`id`) COMMENT '主键'
+) ENGINE = InnoDB AUTO_INCREMENT = 1 DEFAULT CHARSET = utf8 COLLATE = utf8_bin COMMENT = '军创园地-运营机构表';
+
+CREATE TABLE `t_jc_carrier` (
+  `id` bigint(20) NOT NULL AUTO_INCREMENT COMMENT '主键', 
+
+ `name` varchar(64) NOT NULL comment '载体名称',
+ `province_code` varchar(64) NOT NULL COMMENT '省编码',
+ `province` varchar(64) NOT NULL comment '省名称',
+ `city_code` varchar(64) NOT NULL COMMENT '市编码',
+ `city` varchar(64) NOT NULL comment '市名称',
+ `district_code` varchar(64) NOT NULL COMMENT '区编码',
+ `district` varchar(64) NOT NULL comment '区名称',
+ `address` varchar(128) NOT NULL comment '详细地址',
+ `level` varchar(32) NOT NULL comment '认定级别',
+ `carrier_type` varchar(32) NOT NULL comment '载体类型',
+ `field_type` varchar(32) NOT NULL comment '行业类型',
+ `service_type` varchar(32) NOT NULL comment '服务类型',
+ `place_area_square` int(11) NOT NULL comment '场地面积平方',
+ `settle_ratio` int(11) NOT NULL comment '入驻率',
+ `opt_org_id` bigint(20) NOT NULL comment '运营机构ID',
+ `contact_name` varchar(64) NOT NULL comment '联系人姓名',
+ `contact_mobile` varchar(64) NOT NULL comment '联系人电话',
+ `contact_mobile` varchar(64) NOT NULL comment '联系人电话',
+ `longitude` varchar(16) NOT NULL comment '经度',
+ `latitude` varchar(16) NOT NULL comment '纬度',
+ `cover_url` varchar(128) NOT NULL comment '封面地址',
+ `carrier_detail` text default null comment '载体简介',
+
+ `Support_service` text default null comment '配置服务',
+ `entry_condition` text default null comment '入驻条件',
+ `Support_policy` text default null comment '政策配套',
+ `park_view` text default null comment '园区风貌',
+
+  `version` int(10) DEFAULT '0' COMMENT '版本号', 
+  `created_time` datetime DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间', 
+  `modified_time` datetime DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '修改时间', 
+  `created_by` varchar(128) DEFAULT NULL COMMENT '创建人', 
+  `modified_by` varchar(128) DEFAULT NULL COMMENT '修改人', 
+  `delete_flag` smallint(6) DEFAULT '0' COMMENT '删除标识，1-删除，0-正常', 
+  PRIMARY KEY (`id`) COMMENT '主键'
+) ENGINE = InnoDB AUTO_INCREMENT = 1 DEFAULT CHARSET = utf8 COLLATE = utf8_bin COMMENT = '军创园地-载体表';
+
+CREATE TABLE `t_jc_park_activity` (
+  `id` bigint(20) NOT NULL AUTO_INCREMENT COMMENT '主键', 
+
+ `carrier_id` bigint(20) NOT NULL comment '载体ID',
+ `name` varchar(64) NOT NULL COMMENT '活动名称名称',
+
+ `province_code` varchar(64) NOT NULL COMMENT '省编码',
+ `province` varchar(64) NOT NULL comment '省名称',
+ `city_code` varchar(64) NOT NULL COMMENT '市编码',
+ `city` varchar(64) NOT NULL comment '市名称',
+ `district_code` varchar(64) NOT NULL COMMENT '区编码',
+ `district` varchar(64) NOT NULL comment '区名称',
+ `address` varchar(128) NOT NULL comment '详细地址', 
+
+ `start_time` datetime NOT NULL comment '开始时间',
+ `end_time` datetime NOT NULL comment '开始时间',
+
+ `contact_name` varchar(64) NOT NULL comment '联系人姓名',
+ `contact_mobile` varchar(64) NOT NULL comment '联系人电话',
+ `activity_detail` text default NULL comment '联系人电话',
+
+  `version` int(10) DEFAULT '0' COMMENT '版本号', 
+  `created_time` datetime DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间', 
+  `modified_time` datetime DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '修改时间', 
+  `created_by` varchar(128) DEFAULT NULL COMMENT '创建人', 
+  `modified_by` varchar(128) DEFAULT NULL COMMENT '修改人', 
+  `delete_flag` smallint(6) DEFAULT '0' COMMENT '删除标识，1-删除，0-正常', 
+  PRIMARY KEY (`id`) COMMENT '主键'
+) ENGINE = InnoDB AUTO_INCREMENT = 1 DEFAULT CHARSET = utf8 COLLATE = utf8_bin COMMENT = '军创园地-运营机构表';
 
 ```
 
